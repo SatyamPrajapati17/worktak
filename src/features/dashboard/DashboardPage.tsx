@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserRole } from '../../components/layout/Sidebar';
 import { KpiTile } from '../../components/ui/KpiTile';
@@ -19,7 +19,9 @@ import {
   ArrowRight,
   ShieldCheck,
   Activity,
-  CornerDownRight
+  CornerDownRight,
+  Mail,
+  Download
 } from 'lucide-react';
 
 export interface DashboardPageProps {
@@ -29,6 +31,16 @@ export interface DashboardPageProps {
 export const DashboardPage: React.FC<DashboardPageProps> = ({ currentRole }) => {
   const navigate = useNavigate();
   const [quickPrompt, setQuickPrompt] = useState('');
+  const [sharedReports, setSharedReports] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch('/api/ai/reports/shared')
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success) setSharedReports(d.sharedReports || []);
+      })
+      .catch(() => {});
+  }, [currentRole]);
 
   const handleAskAI = (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,6 +73,43 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ currentRole }) => 
       {currentRole === 'HR' && <HrDashboard />}
       {currentRole === 'FINANCE' && <FinanceDashboard />}
       {currentRole === 'ADMIN' && <AdminDashboard />}
+
+      {/* Employer / Admin Shared & Auto-Emailed Reports Inbox */}
+      {sharedReports.length > 0 && currentRole !== 'EMPLOYEE' && (
+        <GlassCard variant="white" hud className="p-5 bg-wt-black/95 font-mono space-y-3">
+          <div className="flex items-center justify-between border-b border-wt-white/20 pb-2">
+            <div className="text-xs font-black uppercase text-wt-white flex items-center gap-2">
+              <Mail className="w-4 h-4 text-wt-yellow" />
+              SHARED & AUTO-EMAILED REPORTS INBOX ({currentRole} DASHBOARD)
+            </div>
+            <button
+              onClick={() => navigate('/app/reports')}
+              className="text-[10px] text-wt-yellow font-bold hover:underline uppercase cursor-pointer"
+            >
+              [ MANAGE & SHARE REPORTS → ]
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {sharedReports.slice(0, 4).map((rep) => (
+              <div key={rep.id} className="p-3 border border-wt-white/25 bg-wt-black flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-wt-white truncate">{rep.headline}</div>
+                  <div className="text-[10px] text-wt-gray truncate">
+                    Emailed to {rep.recipientEmail} · By {rep.sharedBy}
+                  </div>
+                </div>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => (window.location.href = `/api/ai/reports/${rep.reportId}/download`)}
+                >
+                  <Download className="w-3.5 h-3.5 mr-1 text-wt-yellow" /> CSV
+                </Button>
+              </div>
+            ))}
+          </div>
+        </GlassCard>
+      )}
 
       {/* 3. Docked TAK//AI Quick-Ask Bar */}
       <div className="pt-4">
