@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { Button } from '../../components/ui/Button';
 import { KpiTile } from '../../components/ui/KpiTile';
+import { GraphAnalysis } from '../../components/ui/GraphAnalysis';
 import { VoiceAgentPanel } from '../ai/VoiceAgentPanel';
 import {
   ShieldCheck,
@@ -238,6 +239,9 @@ export const CollectionsPage: React.FC = () => {
           <span>{banner.text}</span>
         </div>
       )}
+
+      {/* Graph Analysis */}
+      <GraphAnalysis accounts={accounts} />
 
       {/* Main Split Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
+import { GraphAnalysis } from '../../components/ui/GraphAnalysis';
 import { 
   BarChart3, 
   Download, 
@@ -316,6 +317,11 @@ export const ReportsPage: React.FC = () => {
               </ul>
             </div>
           </div>
+
+          {/* Visual Graph Analysis */}
+          <div className="pt-4 border-t border-wt-white/20">
+            <GraphAnalysis />
+          </div>
         </GlassCard>
       )}
 
@@ -348,6 +354,11 @@ export const ReportsPage: React.FC = () => {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Visual Graph Analysis */}
+          <div className="pt-4 border-t border-wt-white/20">
+            <GraphAnalysis />
           </div>
         </GlassCard>
       )}
