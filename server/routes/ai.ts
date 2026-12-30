@@ -368,3 +368,111 @@ aiRouter.post('/report', requireAuth, async (req: Request, res: Response) => {
 aiRouter.get('/reports', requireAuth, (req: Request, res: Response) => {
   res.json({ success: true, reports: reportsHistory });
 });
+
+// 3. SafeHisaab Voice AI Agent (Conversational Spoken Compliance & Collections Agent)
+aiRouter.post('/voice-agent', requireAuth, async (req: Request, res: Response) => {
+  const { transcript, borrowerContext } = req.body;
+  if (!transcript || typeof transcript !== 'string') {
+    return res.status(400).json({ error: { code: 'TRANSCRIPT_REQUIRED', message: 'Voice transcript is required.' } });
+  }
+
+  const user = req.user!;
+  const lower = transcript.toLowerCase();
+
+  // Deterministic policy-grounded fallback reply
+  let reply = '';
+  let guardrailTag = 'GUARDRAIL: ACTIVE';
+
+  if (lower.includes('priya') || lower.includes('hardship') || lower.includes('1089') || lower.includes('medical')) {
+    reply =
+      'SafeHisaab Voice Agent here. For Priya Deshmukh on account SH-LN-1089, automated outreach is strictly blocked because a medical hardship flag is active. I have routed this account to mandatory human review with a policy-compliant 30-day moratorium and a 45 percent EMI step-down plan of 5,400 rupees per month.';
+    guardrailTag = 'HARDSHIP BLOCKED · HUMAN REVIEW';
+  } else if (lower.includes('suresh') || lower.includes('dnd') || lower.includes('grievance') || lower.includes('1178')) {
+    reply =
+      'Account SH-LN-1178 for Suresh Nair is currently frozen by our grievance and Do-Not-Disturb guardrail. Zero automated calls or messages are permitted until the billing dispute is resolved by a human supervisor.';
+    guardrailTag = 'DND + GRIEVANCE FREEZE';
+  } else if (lower.includes('ramesh') || lower.includes('1042') || lower.includes('next') || lower.includes('action')) {
+    reply =
+      'For Ramesh Kulkarni on account SH-LN-1042, all five conduct guardrails pass. Based on his 86 percent cure propensity and 14 days past due, the least-invasive next-best action is a multilingual Marathi SMS reminder with a standard 14-day cure link, dispatched under verified agent Satyam Prajapati.';
+    guardrailTag = 'CLEARED · LEAST-INVASIVE SMS';
+  } else if (lower.includes('guardrail') || lower.includes('compliance') || lower.includes('rbi') || lower.includes('rule')) {
+    reply =
+      'Before every collection action, SafeHisaab enforces five hard guardrails: explicit borrower consent and DND verification, weekly contact frequency caps, hardship protection, grievance escalation freeze, and biometric-verified named agent identity. Every decision is sealed into our SHA-256 audit chain.';
+    guardrailTag = '5-RULE CONDUCT ENGINE';
+  } else if (lower.includes('repayment') || lower.includes('plan') || lower.includes('emi') || lower.includes('afford')) {
+    reply =
+      'SafeHisaab generates affordability-aware repayment plans bounded strictly by lender policy. For stressed borrowers, we propose EMI step-downs or 15 to 30 day moratoriums while keeping debt-to-income ratios below 30 percent, and every plan approval is audit-logged.';
+    guardrailTag = 'POLICY-BOUND EMI PLAN';
+  } else {
+    reply =
+      'SafeHisaab Voice Agent online. Across our 90-day pilot portfolio of 4,69,600 rupees overdue principal, average cure propensity is 72 percent, with 3 accounts protected by conduct guardrails and 2 routed to human review. Ask me about any borrower, hardship flag, repayment plan, or guardrail rule.';
+    guardrailTag = 'SAFEHISAAB VOICE READY';
+  }
+
+  // Optionally enrich via Gemini if configured
+  const apiKey = process.env.LLM_API_KEY;
+  const model = process.env.LLM_MODEL || 'gemini-2.5-flash';
+  if (apiKey && apiKey.trim().length > 10) {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 4500);
+      const gemRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [
+              {
+                role: 'user',
+                parts: [
+                  {
+                    text: `You are SafeHisaab Voice Agent, a polite, concise, RBI-compliant Indian FinTech AI debt collection & compliance assistant (Quasar 5.0 PS-01).
+Reply in 2 to 3 clear spoken sentences (no markdown, no asterisks, no bullet lists, suitable for text-to-speech).
+Portfolio facts:
+- SH-LN-1042 Ramesh Kulkarni: 14 DPD, ₹14,500 EMI, 86% cure propensity, Marathi, Guardrails PASS -> SMS.
+- SH-LN-1089 Priya Deshmukh: 38 DPD, ₹9,800 EMI, Medical Hardship Flag -> BLOCKED, Human Review, ₹5,400/mo step-down + 30d moratorium.
+- SH-LN-1114 Vikram Singhania: 26 DPD, 3/3 weekly contacts reached -> Cooldown Block.
+- SH-LN-1178 Suresh Nair: 62 DPD, DND + Escalated Grievance -> Outreach Frozen.
+- SH-LN-1205 Meena Kumari: 9 DPD, ₹2,650 EMI, 91% cure propensity -> Hindi SMS.
+${borrowerContext ? `Current selected borrower: ${JSON.stringify(borrowerContext)}` : ''}
+User asked: "${transcript}"`,
+                  },
+                ],
+              },
+            ],
+          }),
+        }
+      );
+      clearTimeout(timeout);
+      if (gemRes.ok) {
+        const gemData = await gemRes.json();
+        const text = gemData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (text) {
+          reply = text.replace(/[*#_`]/g, '');
+        }
+      }
+    } catch {
+      // Fallback already populated deterministically
+    }
+  }
+
+  await logAudit({
+    company_id: user.companyId,
+    actor_user_id: user.userId,
+    actor_role: user.role,
+    action: 'VOICE_AGENT_INTERACTION',
+    entity: 'voice_agent',
+    entity_id: user.userId,
+    metadata: { transcript: transcript.slice(0, 120), guardrailTag },
+    ip: req.ip,
+  });
+
+  res.json({
+    success: true,
+    reply,
+    guardrailTag,
+    timestamp: new Date().toISOString(),
+  });
+});

@@ -12,8 +12,8 @@ export const OnboardingPage: React.FC = () => {
   const navigate = useNavigate();
 
   // Form states
-  const [company, setCompany] = useState({ name: 'Acme Cyber Systems', industry: 'AI & Robotics', timezone: 'Asia/Kolkata', currency: 'INR' });
-  const [admin, setAdmin] = useState({ name: 'Alex Vance', email: 'admin@acme.corp', password: 'password123' });
+  const [company, setCompany] = useState({ name: 'SafeHisaab FinTech Pilot', industry: 'FinTech Debt Collections', timezone: 'Asia/Kolkata', currency: 'INR' });
+  const [admin, setAdmin] = useState({ name: 'Satyam Prajapati', email: 'admin@safehisaab.in', password: 'password123' });
   const [shift, setShift] = useState({ name: 'General Shift', startTime: '09:30', endTime: '18:30', graceMinutes: 10 });
   const [leaveTypes, setLeaveTypes] = useState([
     { code: 'CL', name: 'Casual Leave', quota: 12 },
@@ -79,8 +79,8 @@ export const OnboardingPage: React.FC = () => {
       {/* Top Header */}
       <div className="flex items-center justify-between border-b-2 border-wt-white pb-4 max-w-4xl mx-auto w-full">
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
-          <span className="font-display text-2xl font-black text-wt-white">WORK</span>
-          <span className="bg-wt-yellow text-wt-black font-display text-2xl px-1 font-black">TAK</span>
+          <span className="font-display text-2xl font-black text-wt-white">SAFE</span>
+          <span className="bg-wt-yellow text-wt-black font-display text-2xl px-1 font-black">HISAAB</span>
           <span className="w-2 h-2 bg-wt-red ml-0.5 inline-block" />
         </div>
         <div className="font-mono text-xs text-wt-gray uppercase">

@@ -4,6 +4,7 @@ import { GlassCard } from '../../components/ui/GlassCard';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { Bot, Send, User, Sparkles, AlertCircle, Database, Check, CornerDownRight } from 'lucide-react';
+import { VoiceAgentPanel } from './VoiceAgentPanel';
 
 interface ChatMessage {
   id: string;
@@ -116,6 +117,9 @@ export const AiPage: React.FC = () => {
         </div>
         <Badge status="ACTIVE" label="GEMINI 2.5 FLASH" size="md" />
       </div>
+
+      {/* Live Talking Voice AI Agent */}
+      <VoiceAgentPanel />
 
       {/* Chat Conversation Box */}
       <GlassCard variant="yellow" hud className="p-6 bg-wt-black/95 flex flex-col h-[540px]">

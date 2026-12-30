@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { Button } from '../../components/ui/Button';
 import { KpiTile } from '../../components/ui/KpiTile';
+import { VoiceAgentPanel } from '../ai/VoiceAgentPanel';
 import {
   ShieldCheck,
   ShieldAlert,
@@ -486,6 +487,9 @@ export const CollectionsPage: React.FC = () => {
                     : 'APPROVE POLICY-BOUND PLAN'}
                 </Button>
               </GlassCard>
+
+              {/* Live Talking SafeHisaab Voice Agent */}
+              <VoiceAgentPanel borrowerContext={{ account: selected.account_code, borrower: selected.borrower_name, dpd: selected.dpd, hardship: selected.hardship_flag, grievance: selected.grievance_status }} compact />
 
               {/* Voice & WhatsApp Shadow Integrations (Redirect to Homepage /) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 opacity-60">
