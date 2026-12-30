@@ -163,8 +163,8 @@ Connects WorkTak to third-party software and physical biometric hardware:
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/SatyamPrajapati17/mlhkro.git
-cd mlhkro
+git clone https://github.com/SatyamPrajapati17/worktak.git
+cd worktak
 npm install
 ```
 
