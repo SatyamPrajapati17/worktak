@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
@@ -33,11 +34,13 @@ import {
   Lock,
   GitBranch,
   ScanFace,
-  Camera
+  Camera,
+  PhoneCall
 } from 'lucide-react';
 import { ConnectedApp } from '../../../server/routes/integrations';
 
 export const IntegrationsPage: React.FC = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'APPS' | 'WEBHOOKS' | 'KEYS'>('APPS');
   const [apps, setApps] = useState<ConnectedApp[]>([]);
   const [webhooks, setWebhooks] = useState<any[]>([]);
@@ -177,6 +180,8 @@ export const IntegrationsPage: React.FC = () => {
 
   const getAppIcon = (id: string) => {
     switch (id) {
+      case 'whatsapp_business': return <MessageSquare className="w-6 h-6 text-wt-yellow" />;
+      case 'voice_ai_ivr': return <PhoneCall className="w-6 h-6 text-wt-yellow" />;
       case 'slack': return <MessageSquare className="w-6 h-6 text-wt-yellow" />;
       case 'google_workspace': return <Calendar className="w-6 h-6 text-wt-white" />;
       case 'teams': return <MessageSquare className="w-6 h-6 text-wt-red" />;
@@ -318,6 +323,53 @@ export const IntegrationsPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredApps.map((app) => {
               const isConnected = app.status === 'CONNECTED';
+              const isShadow = app.status === 'COMING_SOON' || app.isShadow;
+
+              if (isShadow) {
+                return (
+                  <div
+                    key={app.id}
+                    onClick={() => navigate('/')}
+                    className="p-5 border-2 border-dashed border-wt-white/40 bg-wt-black/60 font-mono space-y-4 flex flex-col justify-between opacity-65 hover:opacity-95 hover:border-wt-yellow cursor-pointer transition-all"
+                    title="Connecting Soon — Click to return to SafeHisaab Homepage"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-3 pb-3 border-b border-wt-white/15">
+                        <div className="flex items-center gap-3">
+                          <div className="p-2 border-2 border-dashed border-wt-yellow/60 bg-wt-black shrink-0">
+                            {getAppIcon(app.id)}
+                          </div>
+                          <div>
+                            <h3 className="font-bold text-sm text-wt-white uppercase">{app.name}</h3>
+                            <div className="text-[10px] text-wt-gray">{app.category} · SHADOW MODULE</div>
+                          </div>
+                        </div>
+                        <span className="font-mono text-[10px] font-bold px-2 py-0.5 border border-wt-yellow text-wt-yellow whitespace-nowrap">
+                          CONNECTING SOON
+                        </span>
+                      </div>
+
+                      <p className="text-xs text-wt-gray uppercase leading-relaxed mt-3">
+                        {app.description}
+                      </p>
+
+                      <div className="mt-3 p-2.5 border border-dashed border-wt-white/20 bg-wt-black text-[11px] space-y-1">
+                        <div className="text-wt-yellow font-bold uppercase text-[10px]">ROADMAP STATUS:</div>
+                        <div className="flex justify-between text-wt-gray">
+                          <span>INTEGRATION:</span>
+                          <span className="text-wt-yellow font-bold">CONNECTING SOON</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 pt-3 border-t border-wt-white/15 text-[10px] text-wt-yellow font-bold uppercase">
+                      <span>SHADOW PREVIEW · CLICK TO GO HOME</span>
+                      <span>→ /</span>
+                    </div>
+                  </div>
+                );
+              }
+
               return (
                 <GlassCard
                   key={app.id}

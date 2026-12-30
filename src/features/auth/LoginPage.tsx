@@ -58,8 +58,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
       {/* Top Header */}
       <div className="flex items-center justify-between border-b-2 border-wt-white pb-4">
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
-          <span className="font-display text-2xl font-black text-wt-white">WORK</span>
-          <span className="bg-wt-yellow text-wt-black font-display text-2xl px-1 font-black">TAK</span>
+          <span className="font-display text-2xl font-black text-wt-white">SAFE</span>
+          <span className="bg-wt-yellow text-wt-black font-display text-2xl px-1 font-black">HISAAB</span>
           <span className="w-2 h-2 bg-wt-red ml-0.5 inline-block" />
         </div>
         <div className="font-mono text-xs text-wt-gray uppercase flex items-center gap-2">
@@ -74,7 +74,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
         <div className="md:col-span-6 space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-wt-black border border-wt-red text-wt-red font-mono text-xs font-bold uppercase tracking-wider">
             <span className="w-1.5 h-1.5 bg-wt-red status-dot-pulse" />
-            ENTERPRISE ACCESS GATEWAY
+            SAFEHISAAB FINTECH ACCESS GATEWAY
           </div>
 
           <h2 className="font-display text-4xl sm:text-6xl font-black uppercase text-wt-white leading-[0.95]">

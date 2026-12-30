@@ -7,13 +7,13 @@ export interface TickerItem {
 }
 
 const defaultTickerItems: TickerItem[] = [
-  { id: '1', label: 'SYSTEM ONLINE', status: 'ok' },
-  { id: '2', label: '42 PRESENT TODAY', status: 'ok' },
-  { id: '3', label: '3 LATE ARRIVALS', status: 'warn' },
-  { id: '4', label: '2 LEAVES PENDING APPROVAL', status: 'warn' },
-  { id: '5', label: 'PAYROLL STATUS: DRAFT', status: 'alert' },
-  { id: '6', label: 'FACE LIVENESS: STRICT', status: 'ok' },
-  { id: '7', label: 'AI LAYER: ACTIVE', status: 'ok' },
+  { id: '1', label: 'SAFEHISAAB ONLINE', status: 'ok' },
+  { id: '2', label: 'PS-01 FINTECH DEBT COLLECTIONS', status: 'ok' },
+  { id: '3', label: 'CONDUCT GUARDRAILS: STRICT', status: 'warn' },
+  { id: '4', label: 'HARDSHIP HUMAN REVIEW: ACTIVE', status: 'warn' },
+  { id: '5', label: 'VOICE AI & WHATSAPP: CONNECTING SOON', status: 'alert' },
+  { id: '6', label: 'BIOMETRIC AGENT ID: VERIFIED', status: 'ok' },
+  { id: '7', label: 'HISAAB AI & SHA-256 CHAIN: ACTIVE', status: 'ok' },
 ];
 
 export const Ticker: React.FC<{ items?: TickerItem[] }> = ({ items = defaultTickerItems }) => {

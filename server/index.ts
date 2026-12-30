@@ -15,6 +15,7 @@ import { documentsRouter } from './routes/documents';
 import { aiRouter } from './routes/ai';
 import { securityRouter } from './routes/security';
 import { integrationsRouter } from './routes/integrations';
+import { collectionsRouter } from './routes/collections';
 import { requireAuth, requireRole } from './middleware/auth';
 import { listEmployees, getCompany, getAllCompanies } from './db';
 
@@ -68,7 +69,7 @@ async function startServer() {
   app.get('/api/health', (req: Request, res: Response) => {
     res.json({
       status: 'ok',
-      service: 'WorkTak Platform',
+      service: 'SafeHisaab Platform',
       version: '1.0.0',
       port: PORT,
       host: HOST,
@@ -90,6 +91,7 @@ async function startServer() {
   app.use('/api/ai', aiRouter);
   app.use('/api/security', securityRouter);
   app.use('/api/integrations', integrationsRouter);
+  app.use('/api/collections', collectionsRouter);
 
   // Employees Route (Protected by requireAuth + role scoped)
   app.get('/api/employees', requireAuth, async (req: Request, res: Response) => {
@@ -171,7 +173,7 @@ async function startServer() {
 
   server.listen(PORT, HOST, () => {
     console.log(`\n==================================================`);
-    console.log(`  WORKTAK CONTROL ROOM INITIALIZED`);
+    console.log(`  SAFEHISAAB CONTROL ROOM INITIALIZED`);
     console.log(`  Running strictly at: http://${HOST}:${PORT}`);
     console.log(`  API Healthcheck:     http://${HOST}:${PORT}/api/health`);
     console.log(`==================================================\n`);

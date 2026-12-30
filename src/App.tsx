@@ -18,6 +18,7 @@ import { AiPage } from './features/ai/AiPage';
 import { ReportsPage } from './features/reports/ReportsPage';
 import { SecurityPage } from './features/security/SecurityPage';
 import { IntegrationsPage } from './features/integrations/IntegrationsPage';
+import { CollectionsPage } from './features/collections/CollectionsPage';
 import { SettingsPage } from './features/settings/SettingsPage';
 import { UserRole } from './components/layout/Sidebar';
 
@@ -131,6 +132,16 @@ export const App: React.FC = () => {
         >
           <Route index element={<Navigate to="/app/dashboard" replace />} />
           <Route path="dashboard" element={<DashboardPage currentRole={currentRole} />} />
+
+          {/* SafeHisaab Collections & Guardrails (ADMIN, HR, FINANCE, MANAGER) */}
+          <Route
+            path="collections"
+            element={
+              <RequireRole currentRole={currentRole} allowedRoles={['ADMIN', 'HR', 'FINANCE', 'MANAGER']}>
+                <CollectionsPage />
+              </RequireRole>
+            }
+          />
 
           {/* People (ADMIN, HR, FINANCE, MANAGER) */}
           <Route

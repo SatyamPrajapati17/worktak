@@ -1,4 +1,4 @@
-# WORKTAK — Autonomous AI & Biometric Company Management Platform
+# SAFEHISAAB — AI-Powered Debt Collections & Finance Control Room (Quasar 5.0 · PS 01)
 
 [![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen?style=for-the-badge)](http://localhost:3002)
 [![Port](https://img.shields.io/badge/Port-3002%20(Strict)-red?style=for-the-badge)](http://localhost:3002)
@@ -11,7 +11,7 @@
 
 ## ⚡ Overview & Vision
 
-**WorkTak** is an autonomous, high-contrast **cyber-brutalist company management platform** built for high-throughput enterprises. It unifies biometric attendance verification, role-scoped AI query assistance, automated payroll with real-time Loss-of-Pay (LOP) calculation, AI-driven document OCR verification, tamper-evident cryptographic audit logs, and an extensible **App Integrations Hub** (Slack, Google Workspace, RazorpayX, ZKTeco hardware, and custom webhooks).
+**SafeHisaab** (Team Namstag — Quasar 5.0 PS-01: *FinTech – AI-Powered Debt Collections*) is a compliance-first AI orchestration and finance control room. It sits beside any lender's ledger to orchestrate next-best debt collection actions across SMS, WhatsApp (Connecting Soon), IVR/Voice AI (Connecting Soon), and named biometric-verified agents—enforcing consent, contact caps, hardship flags, mandatory human review, affordability-aware repayment plans, and tamper-evident SHA-256 audit trails before every action.
 
 WorkTak runs strictly on a **single unified server at `http://localhost:3002`** (Node.js + Express TypeScript serving API endpoints under `/api` and Vite React SPA in middleware mode with strict port collision enforcement).
 

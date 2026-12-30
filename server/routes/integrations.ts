@@ -8,7 +8,8 @@ export interface ConnectedApp {
   id: string;
   name: string;
   category: 'COMMUNICATION' | 'PRODUCTIVITY' | 'FINANCE' | 'HARDWARE';
-  status: 'CONNECTED' | 'DISCONNECTED';
+  status: 'CONNECTED' | 'DISCONNECTED' | 'COMING_SOON';
+  isShadow?: boolean;
   description: string;
   config: Record<string, any>;
   lastSync: string;
@@ -16,6 +17,28 @@ export interface ConnectedApp {
 }
 
 let connectedApps: ConnectedApp[] = [
+  {
+    id: 'whatsapp_business',
+    name: 'WhatsApp Business Orchestration',
+    category: 'COMMUNICATION',
+    status: 'COMING_SOON',
+    isShadow: true,
+    description: 'Connecting Soon: Multilingual interactive payment reminders, UPI cure links, and borrower consent capture over WhatsApp.',
+    config: { mode: 'SHADOW_PREVIEW', languages: 'EN / HI / MR' },
+    lastSync: 'Connecting Soon',
+    syncEventsCount: 0,
+  },
+  {
+    id: 'voice_ai_ivr',
+    name: 'Voice AI & Smart IVR Dialer',
+    category: 'COMMUNICATION',
+    status: 'COMING_SOON',
+    isShadow: true,
+    description: 'Connecting Soon: Consent-gated conversational Voice AI and automated IVR reminders with live conduct & script compliance.',
+    config: { mode: 'SHADOW_PREVIEW', protocol: 'SIP / WebRTC' },
+    lastSync: 'Connecting Soon',
+    syncEventsCount: 0,
+  },
   {
     id: 'slack',
     name: 'Slack Workspaces',

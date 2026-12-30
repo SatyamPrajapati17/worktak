@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { GlassCard } from '../../components/ui/GlassCard';
-import { ScanFace, Bot, CircleDollarSign, LayoutDashboard, ShieldCheck, ArrowRight } from 'lucide-react';
+import { ScanFace, Bot, CircleDollarSign, ShieldCheck, ArrowRight, Landmark, PhoneCall, MessageSquare } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -12,16 +12,16 @@ export const LandingPage: React.FC = () => {
       {/* Top Cyber Nav */}
       <nav className="border-b-2 border-wt-white bg-wt-black/80 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-2">
-          <span className="font-display text-3xl font-black text-wt-white tracking-tight">WORK</span>
-          <span className="bg-wt-yellow text-wt-black font-display text-3xl px-1.5 font-black">TAK</span>
+          <span className="font-display text-3xl font-black text-wt-white tracking-tight">SAFE</span>
+          <span className="bg-wt-yellow text-wt-black font-display text-3xl px-1.5 font-black">HISAAB</span>
           <span className="w-2.5 h-2.5 bg-wt-red ml-0.5 inline-block" />
         </div>
         <div className="flex items-center gap-4">
           <span className="font-mono text-xs text-wt-gray uppercase hidden md:inline-block">
-            CONTROL ROOM v1.0
+            QUASAR 5.0 · TEAM NAMSTAG · PS 01
           </span>
           <Button variant="primary" size="sm" onClick={() => navigate('/login')}>
-            [ ENTER WORKTAK ]
+            [ ENTER SAFEHISAAB ]
           </Button>
         </div>
       </nav>
@@ -30,16 +30,16 @@ export const LandingPage: React.FC = () => {
       <section className="px-6 py-16 md:py-24 max-w-6xl mx-auto w-full flex flex-col items-center text-center relative">
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-wt-black border-2 border-wt-yellow text-wt-yellow font-mono text-xs font-bold uppercase mb-6 tracking-widest">
           <span className="w-2 h-2 bg-wt-yellow status-dot-pulse" />
-          HACKATHON TRACK: ARTIFICIAL INTELLIGENCE & MACHINE LEARNING
+          QUASAR 5.0 · PS 01 · FINTECH – AI-POWERED DEBT COLLECTIONS
         </div>
 
         <h1 className="font-display text-5xl sm:text-7xl md:text-8xl font-black tracking-tight uppercase leading-[0.9] mb-6 text-wt-white glitch-hover">
-          RUN THE COMPANY.<br />
-          <span className="text-wt-yellow">LET AI DO</span> THE PAPERWORK.
+          ETHICAL RECOVERY.<br />
+          <span className="text-wt-yellow">GUARDRAILED</span> BY AI.
         </h1>
 
         <p className="font-mono text-sm sm:text-base md:text-lg text-wt-gray max-w-2xl mb-10 uppercase tracking-wider">
-          One unified platform with brutalist precision: Liveness face-scan attendance, role-scoped AI assistants, one-click payroll runs, and cryptographic audit chains.
+          SafeHisaab orchestrates next-best debt collection actions across SMS, WhatsApp, IVR, and named agents—enforcing consent, contact caps, hardship flags, and SHA-256 audit trails before every action.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
@@ -65,21 +65,52 @@ export const LandingPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
               <div className="p-4 border-2 border-wt-white bg-wt-black">
-                <ScanFace className="w-6 h-6 text-wt-yellow mb-2" />
-                <div className="font-mono text-xs uppercase font-bold text-wt-white">01 FACE ATTENDANCE</div>
-                <div className="font-mono text-[11px] text-wt-gray mt-1">Liveness challenges + 128-d vector match. No raw photos.</div>
+                <Landmark className="w-6 h-6 text-wt-yellow mb-2" />
+                <div className="font-mono text-xs uppercase font-bold text-wt-white">01 NEXT-BEST ACTION</div>
+                <div className="font-mono text-[11px] text-wt-gray mt-1">Policy + propensity scoring selects the least-invasive channel and affordable EMI plan.</div>
               </div>
 
               <div className="p-4 border-2 border-wt-white bg-wt-black">
-                <Bot className="w-6 h-6 text-wt-red mb-2" />
-                <div className="font-mono text-xs uppercase font-bold text-wt-white">02 TAK AI ASSISTANT</div>
-                <div className="font-mono text-[11px] text-wt-gray mt-1">Whitelisted read-only tools strictly enforced by user role & RLS.</div>
+                <ShieldCheck className="w-6 h-6 text-wt-red mb-2" />
+                <div className="font-mono text-xs uppercase font-bold text-wt-white">02 CONDUCT GUARDRAILS</div>
+                <div className="font-mono text-[11px] text-wt-gray mt-1">Consent, DND, contact limits, hardship flags & human review enforced before outreach.</div>
               </div>
 
               <div className="p-4 border-2 border-wt-white bg-wt-black">
-                <CircleDollarSign className="w-6 h-6 text-wt-white mb-2" />
-                <div className="font-mono text-xs uppercase font-bold text-wt-white">03 ONE-CLICK PAYROLL</div>
-                <div className="font-mono text-[11px] text-wt-gray mt-1">LOP computed from real attendance logs. PDF payslip generation.</div>
+                <ScanFace className="w-6 h-6 text-wt-white mb-2" />
+                <div className="font-mono text-xs uppercase font-bold text-wt-white">03 AGENT ID & FINANCE</div>
+                <div className="font-mono text-[11px] text-wt-gray mt-1">Biometric agent verification, KYC OCR matching, payroll & SHA-256 audit chain.</div>
+              </div>
+            </div>
+
+            {/* Shadow Connecting Soon Strip */}
+            <div className="mt-4 pt-4 border-t border-wt-white/20 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left opacity-65">
+              <div
+                onClick={() => navigate('/')}
+                className="p-3 border border-dashed border-wt-white/40 bg-wt-black/60 flex items-center justify-between cursor-pointer hover:border-wt-yellow transition-colors"
+              >
+                <div className="flex items-center gap-2.5">
+                  <PhoneCall className="w-4 h-4 text-wt-yellow" />
+                  <div>
+                    <div className="font-mono text-[11px] font-bold text-wt-white uppercase">VOICE AI / IVR DIALER</div>
+                    <div className="font-mono text-[10px] text-wt-gray">Connecting Soon · Shadow Preview</div>
+                  </div>
+                </div>
+                <span className="font-mono text-[9px] px-1.5 py-0.5 border border-wt-yellow text-wt-yellow font-bold">SOON</span>
+              </div>
+
+              <div
+                onClick={() => navigate('/')}
+                className="p-3 border border-dashed border-wt-white/40 bg-wt-black/60 flex items-center justify-between cursor-pointer hover:border-wt-yellow transition-colors"
+              >
+                <div className="flex items-center gap-2.5">
+                  <MessageSquare className="w-4 h-4 text-wt-yellow" />
+                  <div>
+                    <div className="font-mono text-[11px] font-bold text-wt-white uppercase">WHATSAPP BUSINESS API</div>
+                    <div className="font-mono text-[10px] text-wt-gray">Connecting Soon · Shadow Preview</div>
+                  </div>
+                </div>
+                <span className="font-mono text-[9px] px-1.5 py-0.5 border border-wt-yellow text-wt-yellow font-bold">SOON</span>
               </div>
             </div>
           </GlassCard>
@@ -121,7 +152,7 @@ export const LandingPage: React.FC = () => {
       {/* Cyber Footer */}
       <footer className="border-t-2 border-wt-white bg-wt-black p-6 font-mono text-xs text-wt-gray flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          WORKTAK · CYBER BRUTALIST ENTERPRISE PLATFORM · RUNS EXCLUSIVELY ON PORT 3002
+          SAFEHISAAB · TEAM NAMSTAG · QUASAR 5.0 PS-01 FINTECH · PORT 3002
         </div>
         <div className="text-wt-white font-bold">
           [ STATUS: ALL SYSTEMS NOMINAL ]

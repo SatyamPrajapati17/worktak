@@ -96,13 +96,32 @@ async function executeTool(toolName: string, args: any, user: any): Promise<any>
         ],
       };
 
+    case 'get_collections_summary':
+      return {
+        portfolio: 'SafeHisaab Pilot Portfolio (90-Day)',
+        totalOverdueAccounts: 5,
+        totalOverduePrincipal: '₹4,69,600',
+        avgPropensityToCure: '72%',
+        hardshipQueueCount: 2,
+        guardrailBlockedToday: 3,
+        costPerRupeeRecovered: '₹0.04',
+      };
+
+    case 'get_hardship_accounts':
+      return {
+        mandatoryHumanReview: [
+          { account: 'SH-LN-1089', borrower: 'Priya Deshmukh', reason: 'Medical hospitalization documented', revisedEmi: '₹5,400/mo (30d moratorium)' },
+          { account: 'SH-LN-1178', borrower: 'Suresh Nair', reason: 'Grievance escalated (Billing dispute) · DND Active', revisedEmi: '₹11,500/mo (Pending review)' },
+        ],
+      };
+
     case 'get_my_profile':
       return {
         id: user.userId,
         name: user.fullName,
         email: user.email,
         role: user.role,
-        company: 'WorkTak Enterprise Demo',
+        company: 'SafeHisaab FinTech · Team Namstag',
         shift: 'General Shift (09:30 - 18:30)',
       };
 
@@ -151,7 +170,13 @@ aiRouter.post('/chat', requireAuth, async (req: Request, res: Response) => {
   let toolToCall = 'get_my_profile';
   let sources: string[] = [];
 
-  if (lowerPrompt.includes('headcount') || lowerPrompt.includes('how many employees')) {
+  if (lowerPrompt.includes('hardship') || lowerPrompt.includes('grievance') || lowerPrompt.includes('human review')) {
+    toolToCall = 'get_hardship_accounts';
+    sources = ['get_hardship_accounts · Conduct Guardrails'];
+  } else if (lowerPrompt.includes('collection') || lowerPrompt.includes('overdue') || lowerPrompt.includes('dpd') || lowerPrompt.includes('borrower') || lowerPrompt.includes('cure')) {
+    toolToCall = 'get_collections_summary';
+    sources = ['get_collections_summary · SafeHisaab Ledger'];
+  } else if (lowerPrompt.includes('headcount') || lowerPrompt.includes('how many employees')) {
     toolToCall = 'get_headcount';
     sources = ['get_headcount · Nov 2026 Directory'];
   } else if (lowerPrompt.includes('late') || lowerPrompt.includes('late 3') || lowerPrompt.includes('punctual')) {

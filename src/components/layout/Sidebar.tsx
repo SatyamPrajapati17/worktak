@@ -17,7 +17,10 @@ import {
   Share2,
   LogOut,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Landmark,
+  PhoneCall,
+  MessageSquare
 } from 'lucide-react';
 import { Badge, BadgeStatus } from '../ui/Badge';
 
@@ -32,6 +35,7 @@ interface NavItemConfig {
 
 const navItems: NavItemConfig[] = [
   { name: 'DASHBOARD', path: '/app/dashboard', icon: <LayoutDashboard className="w-4 h-4" />, allowedRoles: ['ADMIN', 'HR', 'FINANCE', 'MANAGER', 'EMPLOYEE'] },
+  { name: 'COLLECTIONS', path: '/app/collections', icon: <Landmark className="w-4 h-4 text-wt-yellow" />, allowedRoles: ['ADMIN', 'HR', 'FINANCE', 'MANAGER'] },
   { name: 'PEOPLE', path: '/app/people', icon: <Users className="w-4 h-4" />, allowedRoles: ['ADMIN', 'HR', 'FINANCE', 'MANAGER'] },
   { name: 'ATTENDANCE', path: '/app/attendance', icon: <CalendarCheck className="w-4 h-4" />, allowedRoles: ['ADMIN', 'HR', 'FINANCE', 'MANAGER', 'EMPLOYEE'] },
   { name: 'CHECK-IN', path: '/app/check-in', icon: <ScanFace className="w-4 h-4" />, allowedRoles: ['ADMIN', 'HR', 'FINANCE', 'MANAGER', 'EMPLOYEE'] },
@@ -39,7 +43,7 @@ const navItems: NavItemConfig[] = [
   { name: 'PAYROLL', path: '/app/payroll', icon: <CircleDollarSign className="w-4 h-4" />, allowedRoles: ['ADMIN', 'FINANCE'] },
   { name: 'PAYSLIPS', path: '/app/payslips', icon: <Receipt className="w-4 h-4" />, allowedRoles: ['ADMIN', 'HR', 'FINANCE', 'MANAGER', 'EMPLOYEE'] },
   { name: 'DOCUMENTS', path: '/app/documents', icon: <FileText className="w-4 h-4" />, allowedRoles: ['ADMIN', 'HR', 'EMPLOYEE'] },
-  { name: 'TAK AI', path: '/app/ai', icon: <Bot className="w-4 h-4 text-wt-yellow" />, allowedRoles: ['ADMIN', 'HR', 'FINANCE', 'MANAGER', 'EMPLOYEE'] },
+  { name: 'HISAAB AI', path: '/app/ai', icon: <Bot className="w-4 h-4 text-wt-yellow" />, allowedRoles: ['ADMIN', 'HR', 'FINANCE', 'MANAGER', 'EMPLOYEE'] },
   { name: 'REPORTS', path: '/app/reports', icon: <BarChart3 className="w-4 h-4" />, allowedRoles: ['ADMIN', 'HR', 'FINANCE', 'MANAGER'] },
   { name: 'INTEGRATIONS', path: '/app/integrations', icon: <Share2 className="w-4 h-4 text-wt-yellow" />, allowedRoles: ['ADMIN', 'HR', 'FINANCE', 'MANAGER'] },
   { name: 'SECURITY', path: '/app/security', icon: <ShieldAlert className="w-4 h-4 text-wt-red" />, allowedRoles: ['ADMIN'] },
@@ -73,11 +77,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div>
         <div className="p-4 border-b-2 border-wt-white flex items-center justify-between">
           <NavLink to="/app/dashboard" className="flex items-center gap-1.5 focus-visible:outline-none">
-            <span className="font-display text-2xl tracking-tight text-wt-white font-black">
-              WORK
+            <span className="font-display text-xl tracking-tight text-wt-white font-black">
+              SAFE
             </span>
-            <span className="bg-wt-yellow text-wt-black font-display text-2xl px-1 font-black">
-              TAK
+            <span className="bg-wt-yellow text-wt-black font-display text-xl px-1 font-black">
+              HISAAB
             </span>
             <span className="w-2 h-2 bg-wt-red ml-0.5 inline-block" />
           </NavLink>
@@ -122,6 +126,43 @@ export const Sidebar: React.FC<SidebarProps> = ({
               )}
             </NavLink>
           ))}
+
+          {/* Shadowed Connecting Soon Channels (Redirect to Homepage) */}
+          <div className="pt-2 mt-2 border-t border-wt-white/20 space-y-1">
+            {!collapsed && (
+              <div className="px-3 py-1 font-mono text-[9px] uppercase tracking-widest text-wt-gray/70">
+                SHADOW CHANNELS · SOON
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              title="Voice AI / IVR — Connecting Soon (Redirects to Homepage)"
+              className="w-full flex items-center gap-3 px-3 py-2 font-mono text-xs uppercase tracking-wider font-bold border border-dashed border-wt-white/25 bg-wt-white/5 text-wt-gray opacity-60 hover:opacity-90 hover:border-wt-yellow/60 transition-all text-left"
+            >
+              <PhoneCall className="w-4 h-4 text-wt-yellow/70 shrink-0" />
+              {!collapsed && (
+                <>
+                  <span className="flex-1 truncate">VOICE AI / IVR</span>
+                  <span className="text-[9px] px-1 py-0.5 border border-wt-yellow/50 text-wt-yellow">SOON</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              title="WhatsApp Orchestration — Connecting Soon (Redirects to Homepage)"
+              className="w-full flex items-center gap-3 px-3 py-2 font-mono text-xs uppercase tracking-wider font-bold border border-dashed border-wt-white/25 bg-wt-white/5 text-wt-gray opacity-60 hover:opacity-90 hover:border-wt-yellow/60 transition-all text-left"
+            >
+              <MessageSquare className="w-4 h-4 text-wt-yellow/70 shrink-0" />
+              {!collapsed && (
+                <>
+                  <span className="flex-1 truncate">WHATSAPP BOT</span>
+                  <span className="text-[9px] px-1 py-0.5 border border-wt-yellow/50 text-wt-yellow">SOON</span>
+                </>
+              )}
+            </button>
+          </div>
         </nav>
       </div>
 

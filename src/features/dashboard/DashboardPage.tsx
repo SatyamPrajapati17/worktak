@@ -42,9 +42,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ currentRole }) => 
       {/* 1. Header greeting & role banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b-2 border-wt-white/20">
         <div>
-          <div className="font-mono text-xs text-wt-gray uppercase tracking-widest">ACTIVE TERMINAL</div>
+          <div className="font-mono text-xs text-wt-gray uppercase tracking-widest">SAFEHISAAB · PS 01 FINTECH TERMINAL</div>
           <h2 className="font-display text-3xl font-black text-wt-white uppercase">
-            CONTROL ROOM · <span className="text-wt-yellow">{currentRole}</span>
+            SAFEHISAAB · <span className="text-wt-yellow">{currentRole}</span>
           </h2>
         </div>
         <div className="flex items-center gap-3">
@@ -68,7 +68,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ currentRole }) => 
           <div className="flex items-center gap-2 mb-2">
             <Bot className="w-4 h-4 text-wt-yellow" />
             <span className="font-mono text-xs uppercase font-bold text-wt-white">
-              TAK AI QUICK-ASK (ROLE SCOPED)
+              HISAAB AI QUICK-ASK (ROLE SCOPED)
             </span>
           </div>
           <form onSubmit={handleAskAI} className="flex gap-2">

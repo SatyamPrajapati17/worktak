@@ -22,8 +22,8 @@ export const AiPage: React.FC = () => {
     {
       id: 'msg-0',
       role: 'assistant',
-      content: `WorkTak AI Assistant ready. You can query headcount, attendance statistics, leave balances, department payroll, and risk signals scoped to your role permissions.\n\nSelect a prompt below or type your question.`,
-      sources: ['WorkTak Telemetry Layer'],
+      content: `Hisaab AI Assistant ready. You can query overdue debt collections, active hardship & human review queues, payroll summaries, attendance, and conduct risk signals scoped to your role permissions.\n\nSelect a prompt below or type your question.`,
+      sources: ['SafeHisaab Telemetry Layer'],
       timestamp: '09:00',
     },
   ]);
@@ -99,10 +99,10 @@ export const AiPage: React.FC = () => {
   };
 
   const suggestedPrompts = [
-    'Who was late more than 3 times this month?',
+    'Show SafeHisaab overdue collections portfolio summary',
+    'Which accounts have active hardship flags or human review?',
     'What is our payroll cost by department?',
-    'Show my leave balance quotas for 2026',
-    'How many leaves are pending approval?',
+    'Who was late more than 3 times this month?',
     'What risk signals are currently open?',
   ];
 
@@ -111,8 +111,8 @@ export const AiPage: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between border-b-2 border-wt-white/20 pb-4">
         <div>
-          <div className="font-mono text-xs text-wt-gray uppercase tracking-widest">ARTIFICIAL INTELLIGENCE & MACHINE LEARNING</div>
-          <h2 className="font-display text-3xl font-black text-wt-white uppercase">TAK AI ASSISTANT</h2>
+          <div className="font-mono text-xs text-wt-gray uppercase tracking-widest">FINTECH · AI-POWERED DEBT COLLECTIONS</div>
+          <h2 className="font-display text-3xl font-black text-wt-white uppercase">HISAAB AI ASSISTANT</h2>
         </div>
         <Badge status="ACTIVE" label="GEMINI 2.5 FLASH" size="md" />
       </div>
