@@ -152,7 +152,7 @@ export const LandingPage: React.FC = () => {
       {/* Cyber Footer */}
       <footer className="border-t-2 border-wt-white bg-wt-black p-6 font-mono text-xs text-wt-gray flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          SAFEHISAAB · TEAM NAMSTAG · QUASAR 5.0 PS-01 FINTECH · PORT 3002
+          SAFEHISAAB · TEAM NAMSTAG (SATYAM PRAJAPATI, KALASH MENDOLE, RUDRA SINGH, GURVESH PATIL) · QUASAR 5.0 PS-01 · PORT 3002
         </div>
         <div className="text-wt-white font-bold">
           [ STATUS: ALL SYSTEMS NOMINAL ]
